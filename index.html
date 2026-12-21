@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEYOND FORM — A Virtual Architectural Journey Through Toyo Ito's Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- INTRODUCTION SEQUENCE: 4 presentation screens → floor plan → START 3D EXPLORATION -->
+<section id="intro">
+  <svg class="intro-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="bg-grid"><path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/></g>
+    <g class="bg-fine"><path d="M0 75H1600M0 225H1600M0 375H1600M0 525H1600M0 675H1600M0 825H1600M100 0V900M300 0V900M500 0V900M700 0V900M900 0V900M1100 0V900M1300 0V900M1500 0V900"/></g>
+    <g class="bg-draw">
+      <circle cx="1180" cy="430" r="250"/><circle cx="1180" cy="430" r="72"/>
+      <path d="M930 430H1430M1180 180V680M1006 254L1354 606M1354 254L1006 606"/>
+      <path d="M240 760C420 600 560 690 720 560S1010 380 1180 430"/>
+    </g>
+    <!-- Ito-inspired linework: Serpentine rotating-square rule, Sendai tube ellipses, Tama arch rhythm, White U curve -->
+    <g class="bg-ito">
+      <path class="serp" d="M1180 180L1430 430L1180 680L930 430Z M1055 180L1430 305L1305 680L930 555Z M1305 180L1430 555L1055 680L930 305Z M1117 243L1368 368L1243 618L992 493Z"/>
+      <g class="tubes"><ellipse cx="300" cy="190" rx="46" ry="14"/><ellipse cx="304" cy="232" rx="46" ry="14"/><ellipse cx="310" cy="274" rx="46" ry="14"/><ellipse cx="318" cy="316" rx="46" ry="14"/>
+        <path d="M254 190L272 316M346 190L364 316M266 190L300 316M334 190L300 316"/></g>
+      <path class="arches" d="M60 900V840A40 40 0 0 1 140 840V900M140 900V840A40 40 0 0 1 220 840V900M220 900V846A34 34 0 0 1 288 846V900M288 900V834A46 46 0 0 1 380 834V900M380 900V842A38 38 0 0 1 456 842V900"/>
+      <path class="whiteu" d="M1450 120C1560 160 1590 290 1540 380C1500 450 1430 470 1380 450"/>
+    </g>
+  </svg>
+
+  <header class="intro-top">
+    <span class="intro-brand">BEYOND FORM</span>
+    <span class="intro-step" id="intro-step">01 / 05</span>
+    <div class="lang" data-noi18n role="group" aria-label="Language / Gjuha"><button data-lang="en">English</button><button data-lang="sq">Shqip</button></div>
+    <button class="intro-sound" id="intro-sound" title="Quiet ambient sound">♪ Sound: off</button>
+  </header>
+
+  <!-- Screen 01 -->
+  <article class="slide" data-title="Project title">
+    <div class="s-center">
+      <p class="eyebrow">Comparative History of Contemporary Architecture · Virtual Exhibition</p>
+      <h1 class="s-title">BEYOND FORM</h1>
+      <p class="s-sub">Form, Space, and Toyo Ito</p>
+      <p class="s-sub2">An Interactive Journey Through Contemporary Architecture</p>
+      <div class="s-brand">
+        <img src="assets/brand/ubt-logo.jpg" alt="UBT — University for Business and Technology" width="64" height="64">
+        <p class="s-disclaimer">The material presented in this presentation is intended for educational purposes only. Thank you.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Screen 02 -->
+  <article class="slide" data-title="Introduction">
+    <div class="s-cols">
+      <div class="s-text">
+        <p class="eyebrow">02 · Introduction</p>
+        <h2>Architecture beyond the object</h2>
+        <p class="lead">Architecture is not merely the process of creating physical structures; it is also the art of shaping spaces that influence how people perceive, experience, and interact with their surroundings.</p>
+        <p>Within contemporary architecture, Toyo Ito represents an experimental approach in which form, space, nature, and technology intersect to create new architectural experiences.</p>
+      </div>
+      <svg class="s-draw" viewBox="0 0 400 400" aria-hidden="true">
+        <path d="M40 60H360M40 170H360M40 280H360M40 360H360"/>
+        <path class="tube" d="M110 60C95 120 125 140 108 170S120 240 104 280S112 330 110 360"/>
+        <path class="tube" d="M230 60C250 115 215 140 236 170S220 245 240 280S228 330 232 360"/>
+        <path class="tube" d="M310 60C300 110 322 140 306 170S318 240 300 280S310 330 312 360"/>
+        <text x="40" y="392">form · space · nature · technology</text>
+      </svg>
+    </div>
+  </article>
+
+  <!-- Screen 03 -->
+  <article class="slide" data-title="Project objective">
+    <div class="s-cols">
+      <div class="s-text">
+        <p class="eyebrow">03 · Project objective</p>
+        <h2>A museum as a method of research</h2>
+        <p>This project, entitled <b>BEYOND FORM</b>, explores Toyo Ito's architectural philosophy through the creation of an interactive three-dimensional virtual museum, transforming theoretical architectural research into a visual and immersive experience.</p>
+        <p class="lead">The primary objective of this project is to demonstrate how Toyo Ito's architectural principles can be interpreted, explored, and communicated through digital technologies and immersive spatial experiences.</p>
+        <p>The project also investigates the relationship between architectural form, spatial organization, structural experimentation, natural environments, and human perception.</p>
+      </div>
+      <ul class="s-pillars">
+        <li><b>Form</b><span>architectural form and its evolution</span></li>
+        <li><b>Space</b><span>spatial organization and sequence</span></li>
+        <li><b>Structure</b><span>structural experimentation</span></li>
+        <li><b>Nature</b><span>natural environments, light and wind</span></li>
+        <li><b>Perception</b><span>how people experience space</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Screen 04 -->
+  <article class="slide" data-title="From concept to experience">
+    <div class="s-cols">
+      <div class="s-text">
+        <p class="eyebrow">04 · From concept to experience</p>
+        <h2>From theory to walking through space</h2>
+        <p>Rather than presenting architectural knowledge through conventional academic methods, the project invites visitors to enter a digitally designed environment, navigate through exhibition galleries, and discover the evolution of form and space across Toyo Ito's architectural works.</p>
+        <p>Through selected architectural projects, carefully designed exhibition lighting, environmental soundscapes, and interactive spatial elements, the museum aims to establish a more direct relationship between architecture and human experience.</p>
+      </div>
+      <ol class="s-flow">
+        <li><span>01</span><b>Architectural theory</b><i>architectural books, monographs, journals and official sources</i></li>
+        <li><span>02</span><b>Digital representation</b><i>a designed 3D museum, conceptual models, light and sound</i></li>
+        <li><span>03</span><b>Spatial exploration</b><i>the visitor walks, reads, operates the installations and compares</i></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Screen 05: floor plan -->
+  <article class="slide slide-plan" data-title="Museum floor plan">
+    <div class="plan-wrap">
+      <div class="plan-fig" id="plan-fig"><p class="plan-wait">Drawing the plan…</p></div>
+      <div class="plan-side">
+        <p class="eyebrow">05 · Spatial organization</p>
+        <h2 class="plan-title">ARCHITECTURAL ORGANIZATION — MUSEUM FLOOR PLAN</h2>
+        <p>The museum is a single continuous loop of rooms around an open courtyard garden, the same "building around a void" idea found in White U. From the circular <b>Entrance Atrium</b> the route turns clockwise: <b>01</b> → <b>02</b> → the glass bridge → <b>03</b> → <b>04</b> (Zone A, then Zone B) → the <b>Final Reflection</b> room, and back to the atrium.</p>
+        <p>Room heights change along the way (4.8 m → 10 m → 7 m → 6 m → 5 m). Compressed passages lead into taller, brighter galleries, and windows open to the courtyard and the city at chosen points.</p>
+        <ul class="plan-legend">
+          <li><i class="lg-start"></i>Visitor start position</li>
+          <li><i class="lg-route"></i>Proposed visitor route</li>
+          <li><i class="lg-wall"></i>Wall (cut, true thickness)</li>
+          <li><i class="lg-glass"></i>Glazed facade / window</li>
+          <li><i class="lg-open"></i>Opening (head above)</li>
+          <li><i class="lg-sky"></i>Skylight / roof beams above</li>
+          <li><i class="lg-pier"></i>Arch piers (Tama zone)</li>
+          <li><i class="lg-stand">M</i>Interactive model stand</li>
+        </ul>
+        <div class="plan-opts">
+          <div><span>Navigation</span><div class="seg"><button data-nav="fps" class="active">Mouse + W A S D</button><button data-nav="click">Click to walk</button></div></div>
+          <div><span>Light</span><div class="seg"><button data-dn="day" class="active">☀ Day</button><button data-dn="night">☾ Night</button></div></div>
+          <div><span>Sound</span><div class="seg"><button data-snd="off" class="active">Off</button><button data-snd="on">On</button></div></div>
+        </div>
+        <p class="fine"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · <kbd>Mouse</kbd> look · <kbd>E</kbd> interact · <kbd>M</kbd> map · <kbd>T</kbd> tour · <kbd>L</kbd> day / night · <kbd>Esc</kbd> menu</p>
+        <div class="plan-go">
+          <div id="loading">Preparing the museum…</div>
+          <button id="start-3d" class="primary start-3d" disabled>START 3D EXPLORATION</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="intro-nav">
+    <button class="intro-skip" id="intro-skip">Skip introduction ⇥</button>
+    <ol class="intro-dots" id="intro-dots"></ol>
+    <div class="intro-btns">
+      <button class="ghost" id="intro-back">← Back</button>
+      <button class="primary" id="intro-next">CONTINUE →</button>
+    </div>
+  </footer>
+</section>
+<div id="cine-hint">Click or press any key to skip the camera flight</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="room-label"></div>
+  <div id="topbar">
+    <div class="lang" data-noi18n role="group" aria-label="Language / Gjuha"><button data-lang="en" title="English">EN</button><button data-lang="sq" title="Shqip">SQ</button></div>
+    <button data-act="map" title="Museum map (M)">Map <kbd>M</kbd></button>
+    <button data-act="tour" title="Guided tour (T)">Tour <kbd>T</kbd></button>
+    <button data-act="daynight" class="dn-btn" title="Day / Night (L)">☀ Day <kbd>L</kbd></button>
+    <button data-act="sound" class="sound-btn" title="Sound on/off">Sound: on</button>
+    <button data-act="help" title="Help (H)">Help <kbd>H</kbd></button>
+    <button data-act="menu" title="Menu (Esc)">☰ Menu</button>
+  </div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="tour-bar">
+    <div class="tb-text"><span id="tour-step"></span><b id="tour-title"></b><p id="tour-desc"></p></div>
+    <div class="tb-btns"><button data-act="tour-prev">◀ Back <kbd>B</kbd></button><button data-act="tour-next">Next <kbd>N</kbd> ▶</button><button data-act="tour">End tour</button></div>
+  </div>
+  <div id="click-hint">Click navigation: drag to look · click the floor to walk · click a panel to read</div>
+</div>
+
+<!-- PAUSE MENU -->
+<section id="pause" class="overlay">
+  <div class="card menu-card">
+    <div class="menu-head"><h2>Menu</h2><button class="primary" data-act="resume">Resume</button></div>
+    <div class="menu-grid">
+      <details open><summary>Navigation</summary>
+        <button data-act="map">Museum map <kbd>M</kbd></button>
+        <button data-act="tour">Guided tour <kbd>T</kbd></button>
+        <button data-act="reset">Reset position (Atrium)</button>
+        <button data-act="mode">Switch to click navigation</button>
+      </details>
+      <details open><summary>Display</summary>
+        <div class="lang seg" data-noi18n role="group" aria-label="Language / Gjuha"><button data-lang="en">English</button><button data-lang="sq">Shqip</button></div>
+        <div class="seg"><button data-act="day" class="seg-day">☀ Day mode</button><button data-act="night" class="seg-night">☾ Night mode</button></div>
+        <p class="m-hint">Night changes the sky, the city and the museum lighting (≈3 s transition). Shortcut <kbd>L</kbd>.</p>
+      </details>
+      <details open><summary>Audio</summary>
+        <label class="switch"><input type="checkbox" id="sound-toggle" checked><span></span>Sound</label>
+        <label class="m-range">Master volume<input id="volume" type="range" min="0" max="1" step="0.01" value="0.7"></label>
+        <label class="m-range">Ambient sound<input id="ambient" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+        <label class="switch"><input type="checkbox" id="steps-toggle" checked><span></span>Footsteps</label>
+        <label class="switch"><input type="checkbox" id="spatial-toggle" checked><span></span>Spatial (3D) audio</label>
+        <label class="switch"><input type="checkbox" id="narration-toggle"><span></span>Guided-tour narration (browser voice)</label>
+      </details>
+      <details open><summary>Information</summary>
+        <p class="m-current">Current gallery: <b id="m-room">—</b></p>
+        <button data-act="room-info">Exhibition description</button>
+        <button data-act="research">About the exhibition</button>
+        <button data-refs="all">Sources &amp; bibliography</button>
+        <button data-act="help">Help &amp; controls <kbd>H</kbd></button>
+      </details>
+    </div>
+    <button class="m-home" data-act="home">Return to the introduction &amp; floor plan</button>
+  </div>
+</section>
+
+<!-- INFO MODAL -->
+<section id="modal" class="overlay">
+  <div class="card wide"><button class="close" data-act="close">✕ Close <kbd>E</kbd></button><div id="modal-body"></div></div>
+</section>
+<div id="lightbox"><img alt=""><p></p></div>
+
+<!-- INSTALLATION CONSOLE -->
+<aside id="control-panel">
+  <div class="cp-head"><span class="kicker">Interactive installation</span><h3 id="cp-title"></h3><button class="close" data-act="close">✕ <kbd>E</kbd></button></div>
+  <div id="cp-body"></div>
+</aside>
+
+<!-- MODEL EXPLORER (opened from the model stands) -->
+<section id="explorer" aria-label="Model explorer">
+  <div class="ex-stage">
+    <div class="ex-notes"></div>
+    <div class="ex-tools">
+      <button data-ex="axo" title="Axonometric view">Axon</button><button data-ex="plan" title="Plan view (from above)">Plan</button><button data-ex="elev" title="Elevation">Elevation</button>
+      <span class="ex-sep"></span>
+      <button data-ex="zin" title="Zoom in">＋</button><button data-ex="zout" title="Zoom out">－</button>
+      <button data-ex="spin" title="Slow automatic rotation">⟳ Rotate</button><button data-ex="reset" title="Reset the model view">Reset view</button>
+    </div>
+    <p class="ex-help">Drag to rotate · scroll to zoom · right-drag to move</p>
+  </div>
+  <aside class="ex-panel">
+    <div class="ex-head">
+      <p class="ex-kicker">MODEL EXPLORER · CONCEPTUAL MODEL</p>
+      <h2 class="ex-title"></h2><p class="ex-sub"></p>
+      <div class="ex-tabs"><button data-ex="tab-explore" class="active">Explore</button><button data-ex="tab-about">About the project</button></div>
+    </div>
+    <div class="ex-body"><div class="ex-explore"></div><div class="ex-about" hidden></div></div>
+    <button class="primary ex-close" data-ex="close">RETURN TO THE MUSEUM <kbd>E</kbd></button>
+  </aside>
+</section>
+
+<!-- MAP -->
+<section id="map" class="overlay">
+  <div class="card map-card">
+    <div class="map-head"><h2>Museum Map</h2><span>Click a gallery to go there · <kbd>M</kbd> to close</span>
+      <button data-act="svg">Download plan (SVG)</button><button class="close" data-act="close">✕ Close</button></div>
+    <canvas id="map-canvas"></canvas>
+  </div>
+</section>
+
+<!-- HELP -->
+<section id="help" class="overlay">
+  <div class="card">
+    <button class="close" data-act="close">✕ Close</button>
+    <h2>How to visit</h2>
+    <table class="meta">
+      <tr><th>W A S D / arrows</th><td>walk (hold Shift to walk faster)</td></tr>
+      <tr><th>Mouse</th><td>look around (click the view to capture the mouse)</td></tr>
+      <tr><th>E</th><td>read a panel / operate a console when the prompt appears</td></tr>
+      <tr><th>M</th><td>museum map — click a gallery to move there</td></tr>
+      <tr><th>T, N, B</th><td>guided tour: start/stop, next stop, previous stop</td></tr>
+      <tr><th>L</th><td>switch between Day and Night mode</td></tr>
+      <tr><th>Esc</th><td>release the mouse and open the menu</td></tr>
+      <tr><th>Click navigation</th><td>menu → "Switch to click navigation": drag to look, click the floor to walk, click panels to read</td></tr>
+    </table>
+    <h3>About the content</h3>
+    <p>Every description in the museum carries a short source line; click it, or press VIEW REFERENCES, for the full bibliographic entry. Menu → Sources &amp; bibliography lists everything. Photographs and drawings are numbered and credited separately (original rights holders still to be identified). All 3D installations are conceptual, educational models — they are not replicas of the buildings and are labelled as such. The museum building and the surrounding city are original, simplified designs.</p>
+    <h3>Sound</h3>
+    <p>All sound is generated live in the browser (no recordings). Each gallery has its own soundscape that fades in as you enter; Night mode makes the city quieter. Menu → Audio has master and ambient volume, footsteps and optional narration for the guided tour.</p>
+  </div>
+</section>
+
+<!-- REFERENCES (level 2 of the citation system) -->
+<section id="refs" aria-label="References">
+  <div class="card wide refs-card"><div class="refs-bar"><button class="ghost" data-refs-back hidden>← Back</button><button class="close" data-refs-close>✕ Close <kbd>Esc</kbd></button></div><div class="refs-body"></div></div>
+</section>
+
+<div id="fade"></div>
+<script src="js/data/sq.js"></script>
+<script src="js/ui/i18n.js"></script>
+<script src="js/ui/intro.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
